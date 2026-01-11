@@ -1,5 +1,4 @@
 <?php
-
 use App\Http\Controllers\CarController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\ProfileController;
@@ -11,6 +10,10 @@ Route::get('/', function () {
 
 // Car routes
 Route::resource('cars', CarController::class);
+
+
+Route::get('cars/{car}/email', [CarController::class, 'emailForm'])->name('cars.email.form');
+Route::post('cars/{car}/email', [CarController::class, 'sendEmail'])->name('cars.send-email');
 
 // Customer routes
 Route::resource('customers', CustomerController::class);
@@ -24,5 +27,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+
 
 require __DIR__.'/auth.php';

@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -28,4 +27,10 @@ class Car extends Model
         'mileage' => 'integer',
         'year' => 'integer',
     ];
+
+
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class);
+    }
 }
